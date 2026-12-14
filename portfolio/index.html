@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Shine — Unity Client Portfolio</title>
+<style>
+:root{--bg:#f6efe6;--card:#fffaf3;--ink:#3b2a20;--sub:#7a6150;--brown:#8a5a3b;--line:#e6d6c4;--gold:#ffd28a;--accent:#c8553d;--green:#3f7a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{background:var(--brown);color:#fff8ee;padding:34px 20px 26px;text-align:center}
+header h1{margin:0;font-size:32px;font-weight:800}header h1 span{color:var(--gold)}
+header p{margin:6px 0 0;opacity:.9}
+nav{display:flex;gap:8px;justify-content:center;padding:14px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav button{border:2px solid var(--brown);background:var(--card);color:var(--brown);border-radius:999px;padding:6px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:36px}
+nav button.on{background:var(--brown);color:#fff8ee}
+main{max-width:880px;margin:0 auto;padding:18px 16px 60px}
+.lang{display:none}.lang.on{display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.hero img{width:100%;border-radius:14px;border:3px solid var(--brown);image-rendering:pixelated}
+@media(max-width:680px){.hero{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 0 var(--line)}
+h2{font-size:19px;margin:0 0 10px;color:var(--brown)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--brown)}.stat span{font-size:13px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#f0e2cf;border-radius:999px;padding:2px 12px;font-size:14px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-block;padding:9px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--brown);color:var(--brown);background:var(--card)}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff}
+.btn.off{opacity:.55;pointer-events:none}
+code{background:#f0e2cf;border-radius:4px;padding:0 5px;font-size:14px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dragon <span>Shine</span></h1>
+  <p>Unity Client Developer Portfolio · 유니티 클라이언트 개발자 포트폴리오</p>
+</header>
+<nav><button data-l="ko" class="on">한국어</button><button data-l="en">English</button></nav>
+<main>
+
+<section class="lang on" id="ko" lang="ko">
+  <div class="hero">
+    <img src="battle.png" alt="전투 화면">
+    <div>
+      <h2>DragonIdleRPG</h2>
+      <p>공주를 구하러 왕국을 이어 달리는 <b>세로형 도트 방치형 RPG</b>입니다. 기획·클라이언트·서버 연동·출시를 혼자 맡고, 여러 AI 작업 세션을 지휘하는 방식으로 만들고 있습니다.</p>
+      <div class="btns">
+        <a class="btn main off" href="#">Google Play 테스트 (준비 중)</a>
+        <a class="btn" href="../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>2,449</b><span>자동 테스트 (EditMode 2,397 + PlayMode 52)</span></div>
+    <div class="stat"><b>0 B</b><span>전투 틱·Update GC 할당</span></div>
+    <div class="stat"><b>&lt; 120</b><span>드로우콜 예산 · 30fps</span></div>
+    <div class="stat"><b>4</b><span>언어 (한·영·일·번체)</span></div>
+  </div>
+  <div class="card"><h2>기술 스택</h2>
+    <div class="chips"><span class="chip">Unity 6 · URP 2D</span><span class="chip">C#</span><span class="chip">VContainer</span><span class="chip">UniTask</span><span class="chip">DOTween</span><span class="chip">Addressables</span><span class="chip">Unity Gaming Services</span><span class="chip">LevelPlay 광고</span><span class="chip">Unity IAP</span><span class="chip">NUnit · Unity Test Framework</span><span class="chip">Aseprite · PixelLab</span></div></div>
+  <div class="card"><h2>클라이언트 설계에서 신경 쓴 것</h2>
+    <ul>
+      <li><b>엔진과 분리한 전투 로직</b> — 10틱/초 고정 틱 전투·경제·오프라인 보상을 <code>UnityEngine</code> 없는 순수 C#으로 작성. 고정 시드로 같은 결과를 재현하고 EditMode에서 빠르게 검증합니다.</li>
+      <li><b>게임을 모르는 공용 계층</b> — 입력·카메라·전투 흐름·UI·풀·CSV를 별도 asmdef(<code>IdleCore</code>)로 두고, 게임 코드는 그 위에 얹습니다.</li>
+      <li><b>할당 0 원칙</b> — 틱·Update에서 LINQ·박싱·문자열 연결·람다 캡처 금지. 이펙트·데미지 숫자·투사체·몬스터는 전부 <code>ObjectPool</code>, 큰 수는 <code>BigNum</code>.</li>
+      <li><b>데이터 주도</b> — 유닛·스킬·문구·연출 값은 CSV·ScriptableObject에. 직업 id 비교나 종류별 <code>switch</code> 없이 새 유닛을 추가합니다.</li>
+      <li><b>UI 구조</b> — 화면 설정 SO 하나로 9:16~20:9 대응, Canvas 층(Hud·Window·Overlay·TopMost)을 SO 목록으로 구성, 창은 <code>UiWindow</code> + <code>UiManager</code>, 테마는 <code>UiTheme</code> 하나로 교체(스킨 상품화).</li>
+      <li><b>서비스 연동</b> — UGS 인증·클라우드 세이브·충돌 해결, LevelPlay 보상형 광고, 영수증 서버 검증을 어댑터 한 곳에 모으고 가짜 서비스로 테스트합니다.</li>
+    </ul></div>
+  <div class="card"><h2>개발 방식</h2>
+    <ul>
+      <li>로직은 <b>스펙 → 실패 테스트 → 구현</b>(TDD), 화면은 레퍼런스 → 구현 → 캡처 확인.</li>
+      <li>분야별(UI/UX·아트·성장·서비스·사운드) AI 작업 세션을 메인 세션이 지휘하고, 통합 분기에서 병합·전체 테스트 뒤 main에 올립니다.</li>
+      <li>규칙은 문서보다 검사 스크립트로 — 성능 예산·명명·아키텍처 위반을 자동으로 잡습니다.</li>
+    </ul></div>
+  <div class="card"><h2>일정</h2>
+    <ul><li>2026-12 말 — 지인 비공개 테스트</li><li>2027-02-06 — Google Play 정식 출시 (iOS는 클라우드 빌드로 준비)</li></ul></div>
+</section>
+
+<section class="lang" id="en" lang="en">
+  <div class="hero">
+    <img src="battle.png" alt="Battle screen">
+    <div>
+      <h2>DragonIdleRPG</h2>
+      <p>A <b>portrait pixel-art idle RPG</b> where you relay through kingdoms to rescue princesses. I handle design, client, backend integration and release solo, directing multiple AI work sessions.</p>
+      <div class="btns">
+        <a class="btn main off" href="#">Google Play test (coming soon)</a>
+        <a class="btn" href="../privacy/#en">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>2,449</b><span>automated tests (EditMode 2,397 + PlayMode 52)</span></div>
+    <div class="stat"><b>0 B</b><span>GC alloc per battle tick / Update</span></div>
+    <div class="stat"><b>&lt; 120</b><span>draw-call budget · 30 fps</span></div>
+    <div class="stat"><b>4</b><span>languages (KO · EN · JA · zh-TW)</span></div>
+  </div>
+  <div class="card"><h2>Tech stack</h2>
+    <div class="chips"><span class="chip">Unity 6 · URP 2D</span><span class="chip">C#</span><span class="chip">VContainer</span><span class="chip">UniTask</span><span class="chip">DOTween</span><span class="chip">Addressables</span><span class="chip">Unity Gaming Services</span><span class="chip">LevelPlay Ads</span><span class="chip">Unity IAP</span><span class="chip">NUnit · Unity Test Framework</span><span class="chip">Aseprite · PixelLab</span></div></div>
+  <div class="card"><h2>Client architecture highlights</h2>
+    <ul>
+      <li><b>Engine-free battle logic</b> — the 10-tick/s fixed-step battle, economy and offline rewards are pure C# without <code>UnityEngine</code>; deterministic with fixed seeds and fast to test in EditMode.</li>
+      <li><b>Game-agnostic core layer</b> — input, camera, battle flow, UI, pooling and CSV live in a separate asmdef (<code>IdleCore</code>); game code sits on top.</li>
+      <li><b>Zero-allocation rule</b> — no LINQ, boxing, string concatenation or capturing lambdas in ticks/Update; effects, damage numbers, projectiles and monsters are all pooled; big numbers use <code>BigNum</code>.</li>
+      <li><b>Data-driven</b> — units, skills, text and VFX values in CSV / ScriptableObjects; new units need no class-id checks or per-type <code>switch</code>.</li>
+      <li><b>UI structure</b> — one screen-settings SO for 9:16–20:9, canvas layers (Hud · Window · Overlay · TopMost) built from an SO list, windows via <code>UiWindow</code> + <code>UiManager</code>, themes swapped through a single <code>UiTheme</code> (sellable skins).</li>
+      <li><b>Service integration</b> — UGS auth, cloud save with conflict resolution, LevelPlay rewarded ads and server-side receipt checks behind one adapter folder, tested with fake services.</li>
+    </ul></div>
+  <div class="card"><h2>How I work</h2>
+    <ul>
+      <li>Logic: <b>spec → failing test → implementation</b> (TDD). Visuals: reference → build → capture review.</li>
+      <li>A main session directs domain AI sessions (UI/UX, art, progression, services, sound); branches merge into an integration branch and pass the full suite before main.</li>
+      <li>Rules enforced by check scripts rather than prose — performance budgets, naming and architecture violations are caught automatically.</li>
+    </ul></div>
+  <div class="card"><h2>Timeline</h2>
+    <ul><li>Late Dec 2026 — closed test with friends</li><li>Feb 6, 2027 — Google Play launch (iOS prepared via cloud build)</li></ul></div>
+</section>
+
+</main>
+<footer>© 2026 Dragon Shine</footer>
+<script>
+(function(){
+  function show(l){document.querySelectorAll('.lang').forEach(function(s){s.classList.toggle('on',s.id===l);});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l);});document.documentElement.lang=l;}
+  document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l);});});
+  var h=location.hash.replace('#','');
+  if(h==='ko'||h==='en'){show(h);return;}
+  show((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');
+})();
+</script>
+</body>
+</html>
